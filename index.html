@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EDU-TECH Obour | Team</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --navy: #0b3d6e;      
+            --tech-green: #258f46; 
+            --bg-light: #f8fafc;
+            --white: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: var(--bg-light); color: var(--navy); overflow-x: hidden; }
+
+        /* --- Header & Logo --- */
+        .header { text-align: center; padding: 50px 20px 30px; }
+        .logo-box {
+            width: 160px; height: 160px; margin: 0 auto 20px;
+            background: var(--white); border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 10px 30px rgba(11, 61, 110, 0.15);
+            border: 4px solid var(--tech-green); overflow: hidden;
+        }
+        .logo-box img { width: 100%; height: 100%; object-fit: cover; }
+        .header h1 { font-size: 2.2rem; font-weight: 800; margin-bottom: 5px; }
+        .header h1 span { color: var(--tech-green); }
+
+        /* --- Executive Admin Section --- */
+        .admin-section {
+            display: flex; justify-content: center; gap: 20px;
+            margin-bottom: 50px; flex-wrap: wrap;
+        }
+        .admin-card {
+            background: var(--navy); color: white;
+            padding: 20px 40px; border-radius: 15px; text-align: center;
+            box-shadow: 0 8px 20px rgba(11, 61, 110, 0.2);
+        }
+        .admin-card h4 { font-size: 1.2rem; margin-bottom: 5px; }
+        .admin-card p { font-size: 0.8rem; color: var(--tech-green); font-weight: bold; text-transform: uppercase; }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; min-height: 80vh;}
+        .dept-title {
+            font-size: 1.3rem; font-weight: 800; margin: 40px 0 25px;
+            display: flex; align-items: center; gap: 15px; color: var(--navy);
+            text-transform: uppercase;
+        }
+        .dept-title::after { content: ""; flex: 1; height: 2px; background: #cbd5e1; }
+
+        .team-grid { display: flex; flex-wrap: wrap; gap: 25px; justify-content: center; }
+
+        /* --- Department Card --- */
+        .dept-card {
+            background: var(--white); width: 280px; padding: 30px 20px;
+            border-radius: 20px; text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: 0.4s; cursor: pointer; border: 1px solid #e2e8f0;
+        }
+        .dept-card:hover { transform: translateY(-10px); border-color: var(--tech-green); }
+        .dept-icon {
+            font-size: 2.5rem; color: var(--tech-green);
+            background: #f0fdf4; width: 80px; height: 80px;
+            line-height: 80px; border-radius: 50%; margin: 0 auto 15px;
+        }
+        .dept-card h3 { font-size: 1.1rem; margin-bottom: 15px; text-transform: uppercase; }
+
+        /* --- Sidebar --- */
+        .sidebar {
+            position: fixed; top: 0; right: -450px; 
+            width: 400px; height: 100%; background: var(--white);
+            box-shadow: -15px 0 50px rgba(0,0,0,0.15);
+            z-index: 1001; transition: 0.5s cubic-bezier(0.7, 0, 0.3, 1);
+            padding: 40px 30px; overflow-y: auto;
+        }
+        .sidebar.active { right: 0; }
+        .sidebar-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+        .close-btn { font-size: 2rem; cursor: pointer; color: #94a3b8; }
+
+        .leader-box {
+            background: linear-gradient(135deg, var(--navy), #1a5a92);
+            color: white; padding: 35px 25px; border-radius: 20px;
+            text-align: center; margin-bottom: 30px;
+        }
+        .leader-box img { width: 120px; height: 120px; border-radius: 50%; border: 4px solid var(--tech-green); margin-bottom: 15px; object-fit: cover; background: white; }
+        
+        .member-item {
+            display: flex; align-items: center; gap: 15px;
+            padding: 10px; border-radius: 12px; margin-bottom: 12px;
+            background: var(--bg-light); border-left: 4px solid var(--tech-green);
+            transition: 0.3s;
+        }
+        .member-item:hover { background: #eef2f6; }
+        
+        .member-img {
+            width: 50px; height: 50px; border-radius: 50%;
+            border: 2px solid var(--white); object-fit: cover;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1); background: #eee;
+        }
+
+        .member-info span { font-weight: 600; font-size: 0.95rem; }
+
+        /* --- Footer --- */
+        footer {
+            background: var(--navy); color: white;
+            text-align: center; padding: 40px 20px; margin-top: 60px;
+            border-top: 4px solid var(--tech-green);
+        }
+        .footer-content p { font-size: 1rem; opacity: 0.9; }
+        .footer-content .designer { 
+            display: block; margin-top: 10px; font-weight: 700; 
+            color: var(--tech-green); font-size: 1.1rem;
+        }
+
+        .overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(11, 61, 110, 0.3); backdrop-filter: blur(5px);
+            z-index: 1000; display: none;
+        }
+        .overlay.active { display: block; }
+    </style>
+</head>
+<body>
+
+<div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+
+<header class="header">
+    <div class="logo-box">
+        <img src="image.png" alt="EDU-TECH Logo">
+    </div>
+    <h1>EDU-TECH <span>Obour Team</span></h1>
+    
+    <div class="admin-section">
+        <div class="admin-card">
+            <h4>Salma Ibrahim Hamdy</h4>
+            <p>Administrative Manager</p>
+        </div>
+        <div class="admin-card">
+            <h4>Omar Mohamed Fawzy</h4>
+            <p>Executive Manager</p>
+        </div>
+    </div>
+</header>
+
+<main class="container">
+    <div class="dept-title">Our Departments</div>
+    
+    <div class="team-grid">
+        <!-- Programming -->
+        <div class="dept-card" onclick="openSidebar('Programming & Projects', 
+            {name: 'Mohamed Ahmed Radwan', role: 'Head of Department', img: 'ENG..Medo.png'}, 
+            [
+                {name: 'Ahmed Khaled', role: 'Core Member', img: 'ahmed.png'},
+                {name: 'Hala Walid', role: 'Core Member', img: 'hala.png'},
+                {name: 'Nadine Saeed', role: 'Core Member', img: ''},
+                {name: 'Zeina Mohamed', role: 'Core Member', img: 'zenaa.png'},
+                {name: 'Tasneem Mahmoud', role: 'Member', img: 'tasneen.png'},
+                {name: 'Hams Ahmed', role: 'Member', img: 'hamosa.png'},
+                {name: 'Omar Mohamed Fawzy', role: 'Member', img: 'omar moh.png'}
+            ])">
+            <div class="dept-icon"><i class="fas fa-code"></i></div>
+            <h3>Programming & Projects</h3>
+        </div>
+
+        <!-- Training -->
+        <div class="dept-card" onclick="openSidebar('Training Department', 
+            {name: 'Tasneem Mahmoud', role: 'Head of Department', img: 'tasneen.png'}, 
+            [
+                {name: 'Mosaab Ramy', role: 'Core Member', img: 'mos3b.png'},
+                {name: 'Hams Ahmed', role: 'Core Member', img: 'hamosa.png'},
+                {name: 'Hala Walid', role: 'Member', img: 'hala.png'},
+                {name: 'Nadine Saeed', role: 'Member', img: ''},
+                {name: 'Mohamed Ahmed Radwan', role: 'Member', img: 'ENG..Medo.png'}
+            ])">
+            <div class="dept-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+            <h3>Training</h3>
+        </div>
+
+        <!-- Media -->
+        <div class="dept-card" onclick="openSidebar('Media & Photography', 
+            {name: 'Ziad Amr', role: 'Head of Department', img: 'ziad.png'}, 
+            [
+                {name: 'Mohannad Saber', role: 'Core Member', img: 'mohamed.png'},
+                {name: 'Omar Mohamed Fawzy', role: 'Core Member', img: 'omar moh.png'},
+                {name: 'Mosaab Ramy', role: 'Media & Photo', img: 'mos3b.png'},
+                {name: 'Zeina Mohamed', role: 'Media & Photo', img: 'zenaa.png'}
+            ])">
+            <div class="dept-icon"><i class="fas fa-camera"></i></div>
+            <h3>Media & Photography</h3>
+        </div>
+
+        <!-- Archive -->
+        <div class="dept-card" onclick="openSidebar('Archive Department', 
+            {name: 'Rokaya Tarek', role: 'Head of Department', img: 'rokia.png'}, 
+            [
+                {name: 'Nada Amir', role: 'Core Member', img: ''},
+                {name: 'Omar Mohamed Abdelmonem', role: 'Core Member', img: ''}
+            ])">
+            <div class="dept-icon"><i class="fas fa-archive"></i></div>
+            <h3>Archive</h3>
+        </div>
+
+        <!-- Support -->
+        <div class="dept-card" onclick="openSidebar('Support & Communication', 
+            {name: 'Haneen Ahmed', role: 'Head of Department', img: 'Screenshot 2026-05-05 160820.png'}, 
+            [
+                {name: 'Hamza Hossam', role: 'Core Member', img: 'hamza.png'},
+                {name: 'Ahmed Khaled', role: 'Member', img: 'ahmed.png'},
+                {name: 'Nada Amir', role: 'Support', img: ''},
+                {name: 'Mohannad Saber', role: 'Support & Comm', img: 'mohamed.png'}
+            ])">
+            <div class="dept-icon"><i class="fas fa-headset"></i></div>
+            <h3>Support & Communication</h3>
+        </div>
+
+        <!-- Evaluation -->
+        <div class="dept-card" onclick="openSidebar('Evaluation & Follow-up', 
+            {name: 'Salma Ibrahim', role: 'Head of Department', img: 'salma.png'}, 
+            [
+                {name: 'Rokaya Tarek', role: 'Evaluation', img: 'rokia.png'},
+                {name: 'Hamza Hossam', role: 'Evaluation', img: 'hamza.png'},
+                {name: 'Omar Mohamed Abdelmonem', role: 'Evaluation', img: ''},
+                {name: 'Ziad Amr', role: 'Evaluation', img: 'ziad.png'}
+            ])">
+            <div class="dept-icon"><i class="fas fa-chart-line"></i></div>
+            <h3>Evaluation & Follow-up</h3>
+        </div>
+    </div>
+</main>
+
+<aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <h3 id="sidebar-title">Department Name</h3>
+        <span class="close-btn" onclick="closeSidebar()">&times;</span>
+    </div>
+    <div id="leader-content"></div>
+    <p style="font-weight: bold; margin-bottom: 15px; border-bottom: 1px solid #eee; padding-bottom: 5px;">Team Members:</p>
+    <div id="members-list"></div>
+</aside>
+
+<footer>
+    <div class="footer-content">
+        <p>Developed & Designed by</p>
+        <span class="designer">Eng. Mohamed</span>
+        <p style="font-size: 0.8rem; margin-top: 5px;">Head of Programming Department</p>
+    </div>
+</footer>
+
+<script>
+    function openSidebar(title, leader, members) {
+        document.getElementById('sidebar-title').innerText = title;
+        document.getElementById('leader-content').innerHTML = `
+            <div class="leader-box">
+                <img src="${leader.img}" alt="Leader" onerror="this.src='https://via.placeholder.com/150'">
+                <h4>${leader.name}</h4>
+                <span style="font-size:0.8rem; background:rgba(255,255,255,0.2); padding:2px 10px; border-radius:10px;">${leader.role}</span>
+            </div>`;
+        
+        let list = document.getElementById('members-list');
+        list.innerHTML = '';
+        members.forEach(m => {
+            list.innerHTML += `
+                <div class="member-item">
+                    <img src="${m.img}" class="member-img" alt="${m.name}" onerror="this.src='https://via.placeholder.com/150'">
+                    <div class="member-info">
+                        <span>${m.name}</span><br>
+                        <small style="color:#64748b">${m.role}</small>
+                    </div>
+                </div>`;
+        });
+
+        document.getElementById('sidebar').classList.add('active');
+        document.getElementById('overlay').classList.add('active');
+    }
+
+    function closeSidebar() {
+        document.getElementById('sidebar').classList.remove('active');
+        document.getElementById('overlay').classList.remove('active');
+    }
+</script>
+</body>
+</html>
